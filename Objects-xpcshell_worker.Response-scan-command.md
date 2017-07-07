@@ -1,5 +1,7 @@
 This is an sample of a `scan` result returned by an xpcshell worker that includes DER certificate data. The raw DER bytes of the certificate chain have been stripped for brevity.
 
+**There is some natural variation to deeper data structures that originate in XPCShell. There is also significant variation especially in the the `ssl_status` and other connection `info` keys depending on the server's SSL connection state.**
+
 ```json
 {
     "host": "outlook.com", 
