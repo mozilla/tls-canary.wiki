@@ -1,3 +1,3 @@
-Welcome to the tls-canary wiki!
+This wiki documents the JSON log format and internal data structures.
 
-For now we're just collecting internal documentation here.
+The sidebar on the right shows the current topics.
