@@ -1,3 +1,3 @@
-This wiki documents the JSON log format and internal data structures.
+This wiki documents the JSON log format and internal data structures. The sidebar on the right shows the current topics.
 
-The sidebar on the right shows the current topics.
+Keep in mind that there is some natural variation to deeper data structures that originate in XPCShell. Not all Firefox versions return the same structure for application.ini, AppConstants, and Ci.nsINSSVersion, which tlscanary just passes on blindly. There is also significant variation to the `ssl_status` and other connection `info` keys depending on the server's SSL connection state.
