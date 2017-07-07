@@ -21,8 +21,8 @@ This is an sample of a `scan` result returned by an xpcshell worker that include
         "result": {
             "info": {
                 "certificate_chain": [
-                    [48, 130, 6, 230, 'DER data bytes...'], 
-                    [48, 130, 6, 230, 'DER data bytes...'] 
+                    [48, 130, 6, 230, "DER data bytes..."], 
+                    [48, 130, 6, 230, "DER data bytes..."]
                 ], 
                 "certificate_chain_length": 2, 
                 "certified_usages": null, 
