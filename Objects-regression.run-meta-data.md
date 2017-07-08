@@ -17,7 +17,7 @@ This is the general format of meta data objects describing a run:
 }
 ```
 
-As a comparative mode it holds both `test_metadata` and `base_metadata`. Non-comparative modes will only contain the former.
+For comparative modes it holds both `test_metadata` and `base_metadata`. Non-comparative modes will only contain the former.
 
 |Metadata key|Description|
 |-----|-----|
