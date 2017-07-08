@@ -4,7 +4,7 @@ This is the general format of meta data objects describing a run:
 {
     "args": {"STRIPPED FOR BREVITY"}, 
     "argv": ["STRIPPED FOR BREVITY"], 
-    "base_metadata": {}, 
+    "base_metadata": {"STRIPPED FOR BREVITY"}, 
     "format_revision": 2, 
     "log_lines": 0, 
     "mode": "regression", 
@@ -12,7 +12,7 @@ This is the general format of meta data objects describing a run:
     "run_completed": true, 
     "run_finish_time": "2017-07-07T10:31:13.150062", 
     "run_start_time": "2017-07-07T10:31:05.052193", 
-    "test_metadata": {"STRIPPED FROM EXAMPLE"},
+    "test_metadata": {"STRIPPED FOR BREVITY"},
     "tlscanary_version": "3.1.0a17"
 }
 ```
@@ -21,18 +21,18 @@ For comparative modes it holds both `test_metadata` and `base_metadata`. Non-com
 
 |Metadata key|Description|
 |-----|-----|
-|`args`|The parsed command line arguments as dictionary
-|`argv`|The raw argument vector as passed on the command line
-|`base_metadata`|Metadata on the test candidate as collected by [basemode.collect_worker_info()](/mozilla/tls-canary/wiki/Objects-basemode.collect_worker_info-return)
-|`format_revision`|An integer of the meta data's format revision. This is the only value that is guaranteed to be present.
-|`log_lines`|Number of results in the log's `data` array.
-|`mode`|The run mode that produced the log entry, for example *"regression"*
-|`profiles`|Array describing the Firefox profiles used for the runs
-|`run_completed`|A boolean value that is false if the run was interrupted
-|`test_metadata`|Metadata on the test candidate as collected by [basemode.collect_worker_info()](/mozilla/tls-canary/wiki/Objects-basemode.collect_worker_info-return)
-|`run_finish_time`|UTC timestamp in ISO format, for example *"2017-07-07T10:31:13.150062"*
-|`run_start_time`|UTC timestamp in ISO format, for example *"2017-07-07T10:31:05.052193*
-|`tlscanary_version`|A version string like *"3.1.0a17"*
+|`args`|The parsed command line arguments as dictionary|
+|`argv`|The raw argument vector as passed on the command line|
+|`base_metadata`|Metadata on the baseline candidate as collected by [basemode.collect_worker_info()](/mozilla/tls-canary/wiki/Objects-basemode.collect_worker_info-return). It is only present in comparative test modes.|
+|`format_revision`|An integer of the meta data's format revision. This is the only value that is guaranteed to be present.|
+|`log_lines`|Number of results in the log's `data` array.|
+|`mode`|The run mode that produced the log entry, for example *"regression"*|
+|`profiles`|Array describing the Firefox profiles used for the runs|
+|`run_completed`|A boolean value that is false if the run was interrupted|
+|`test_metadata`|Metadata on the test candidate as collected by [basemode.collect_worker_info()](/mozilla/tls-canary/wiki/Objects-basemode.collect_worker_info-return)|
+|`run_finish_time`|UTC timestamp in ISO format, for example *"2017-07-07T10:31:13.150062"*|
+|`run_start_time`|UTC timestamp in ISO format, for example *"2017-07-07T10:31:05.052193*|
+|`tlscanary_version`|A version string like *"3.1.0"*|
 
 
 Here's the complete sample of a regression run's meta data:
@@ -257,6 +257,6 @@ Here's the complete sample of a regression run's meta data:
         "package_origin": "https://download.mozilla.org/?product=firefox-nightly-latest&os=osx&lang=en-US", 
         "platform": "osx"
     }, 
-    "tlscanary_version": "3.1.0a17"
+    "tlscanary_version": "3.1.0"
 }
 ```
