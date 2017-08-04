@@ -9,6 +9,7 @@ This is the general format of meta data objects describing a run:
     "log_lines": 0, 
     "mode": "regression", 
     "profiles": ["STRIPPED FOR BREVITY"], 
+    "sources_size": 460498, 
     "run_completed": true, 
     "run_finish_time": "2017-07-07T10:31:13.150062", 
     "run_start_time": "2017-07-07T10:31:05.052193", 
@@ -29,6 +30,7 @@ For comparative modes it holds both `test_metadata` and `base_metadata`. Non-com
 |`mode`|The run mode that produced the log entry, for example *"regression"*|
 |`profiles`|Array describing the Firefox profiles used for the runs|
 |`run_completed`|A boolean value that is false if the run was interrupted|
+|`sources_size`|Integer size of the sources set that was tested|
 |`test_metadata`|Metadata on the test candidate as collected by [basemode.collect_worker_info()](/mozilla/tls-canary/wiki/Objects-basemode.collect_worker_info-return)|
 |`run_finish_time`|UTC timestamp in ISO format, for example *"2017-07-07T10:31:13.150062"*|
 |`run_start_time`|UTC timestamp in ISO format, for example *"2017-07-07T10:31:05.052193*|
