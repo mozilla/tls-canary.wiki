@@ -167,6 +167,7 @@ Here's the complete sample of a regression run's meta data:
     "run_completed": true, 
     "run_finish_time": "2017-07-07T10:31:13.150062", 
     "run_start_time": "2017-07-07T10:31:05.052193", 
+    "sources_size": 460498, 
     "test_metadata": {
         "appConstants": {
             "ACCESSIBILITY": true, 
