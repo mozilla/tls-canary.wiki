@@ -76,6 +76,16 @@ $ git push origin <TAG> [--force]
 
  * Use `--force` to replace existing tags.
  * Use `refs/tags/<TAG>` for *push* if there is a local branch of the same name.
+ * You'll be asked to provide a tag message. Examples:
+
+|Tag|Example message|
+|----|----|
+|v3.0.0|TLS Canary major release: 3.0.0|
+|v3.1.0|TLS Canary feature release: 3.1.0|
+|v3.1.2|TLS Canary [bugfix|stability] release: 3.1.2|
+|stable|TLS Canary latest stable release: 3.1.2|
+|latest|TLS Canary latest experimental release: 3.2.0a1|
+
 
 ### List all local tags and their commits
 
