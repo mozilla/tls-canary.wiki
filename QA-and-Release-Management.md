@@ -107,6 +107,14 @@ password = ASK_CR_FOR_PASSWORD
  * The credentials also give you access to PyPI's web interface where you can manage published package versions and *upload your PGP key used for signing packages*.
  * The config is still using PyPI's legacy API which may require updating soon.
 
+### Creating a local package for testing
+
+```bash
+$ python setup.py sdist build
+```
+
+ * Packages are written to the `dist/` folder.
+
 ### Publishing experimental releases to PyPI Test
 
 ```bash
