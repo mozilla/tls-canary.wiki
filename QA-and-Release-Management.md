@@ -47,7 +47,8 @@ TLS Canary uses the following tag scheme:
 
 |Tag format|Purpose|
 |----|----|
-|v3.1.2|Versioned release tags, one for each release|
+|v3.1.2|Versioned stable release tags|
+|v3.2.0a1|Versioned experimental release tags|
 |stable|Points to the latest stable release|
 |latest|Points to the latest release which can be experimental|
 
