@@ -59,10 +59,11 @@ Making a release usually requires the following steps
 1. Creating and publishing a new `latest` tag.
 1. For stable releases: Creating and publishing a new `stable` tag.
 
-### Pulling current tags
+### Pulling and listing current tags
 
 ```bash
 $ git fetch origin --tags
+$ git tag --list -n1
 ```
 
 ### Creating and publishing a signed tag
