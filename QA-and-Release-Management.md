@@ -53,5 +53,6 @@ repository = https://test.pypi.org/legacy/
 username = moz_tlscanary
 password = ASK_CR_FOR_PASSWORD
 ```
-
-The config is using PyPI's legacy interface. It may require update soon.
+ * This gives you access to two `python setup.py sdist` backends, `pypitest` for test publishing and publishing experimental packages, and `pypi` for publishing official release versions.
+ * The credentials also give you access to PyPI's web interface where you can manage published package versions and *upload your PGP key used for signing packages*.
+ * The config is still using PyPI's legacy API which may require updating soon.
