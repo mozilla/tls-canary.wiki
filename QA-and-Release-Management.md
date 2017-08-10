@@ -71,28 +71,39 @@ $ git tag --list -n1
 Check out the commit you want to tag and then:
 
 ```bash
-$ git tag --sign <TAG> [--force]
-$ git push origin <TAG> [--force]
+$ git tag --sign <TAG> -m "<TAG_MESSAGE>" [--force]
+$ git push origin <TAG> -m "<TAG_MESSAGE>" [--force]
 ```
 
- * Use `--force` to replace existing tags.
+ * Replacing existing tags requires [--force].
  * Use `refs/tags/<TAG>` for *push* if there is a local branch of the same name.
  * You'll be asked to provide a tag message. Examples:
 
 |Tag|Example message|
 |----|----|
-|v3.0.0|TLS Canary major release: 3.0.0|
-|v3.1.0|TLS Canary feature release: 3.1.0|
-|v3.1.2|TLS Canary [bugfix|stability] release: 3.1.2|
+|v3.0.0|TLS Canary major release 3.0.0|
+|v3.1.0|TLS Canary feature release 3.1.0|
+|v3.1.1|TLS Canary hotfix release 3.1.2|
+|v3.1.2|TLS Canary bugfix release 3.1.2|
 |stable|TLS Canary latest stable release: 3.1.2|
 |latest|TLS Canary latest experimental release: 3.2.0a1|
-
 
 ### List all local tags and their commits
 
 ```bash
 $ git tag -l | while read tag ; do echo $tag $(git rev-list -n 1 $tag) ; done
 ```
+
+### Declare releases on GitHub
+
+Releases must be explicitly declared through the [release interface](https://github.com/mozilla/tls-canary/releases).
+
+ 1. New tags can be listed by clicking on **Tags** or *Show ... newer tags*.
+ 1. Click on **Draft a new release**.
+ 1. Enter the new version tag for **Tag version**. It should show "Existing tag". Do not draft releases for the *stable* and *latest* tags.
+ 1. Use the tag message for **Release title**.
+ 1. In the form provide a summary of changes.
+ 1. If you decide to announce an experimental release this way, also tick *This is a pre-release*.
 
 ## PyPI
 
