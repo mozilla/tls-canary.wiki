@@ -41,6 +41,47 @@ $ RADONFILESENCODING=utf-8 radon raw tlscanary -s
 
 TLS Canary is released to two services: GitHub and the official PyPI package index.
 
+## GitHub
+
+TLS Canary uses the following tag scheme:
+
+|Tag format|Purpose|
+|----|----|
+|v3.1.2|Versioned release tags, one for each release|
+|stable|Points to the latest stable release|
+|latest|Points to the latest release which can be experimental|
+
+Making a release usually requires the following steps
+
+1. Bumping the package version in `setup.py`. This usually lands through a *versionbump* PR.
+1. Creating a *version tag* like `v3.1.2`, pointing to the *versionbump* commit and publishing it to the GitHub repo.
+1. Creating and publishing a new `latest` tag.
+1. For stable releases: Creating and publishing a new `stable` tag.
+
+### Pulling current tags
+
+```bash
+$ git fetch origin --tags
+```
+
+### Creating and publishing a signed tag
+
+Check out the commit you want to tag and then:
+
+```bash
+$ git tag --sign <TAG> [--force]
+$ git push origin <TAG> [--force]
+```
+
+ * Use `--force` to replace existing tags.
+ * Use `refs/tags/<TAG>` for *push* if there is a local branch of the same name.
+
+### List all local tags and their commits
+
+```bash
+$ git tag -l | while read tag ; do echo $tag $(git rev-list -n 1 $tag) ; done
+```
+
 ## PyPI
 
 Put this in your *~/.pypirc*:
@@ -66,7 +107,7 @@ password = ASK_CR_FOR_PASSWORD
  * The credentials also give you access to PyPI's web interface where you can manage published package versions and *upload your PGP key used for signing packages*.
  * The config is still using PyPI's legacy API which may require updating soon.
 
-## Publishing experimental packages to PyPI Test
+### Publishing experimental releases to PyPI Test
 
 ```bash
 python setup.py sdist upload -r pypitest
@@ -79,10 +120,11 @@ $ pip search -i https://testpypi.python.org/pypi tlscanary
 $ pip install -i https://testpypi.python.org/pypi tlscanary 
 ```
 
-## Publishing official signed releases to PyPI
+### Publishing official signed releases to PyPI
 
 ```bash
 $ python setup.py sdist upload -r pypi --sign
 ```
 
  * Make sure that you're using a PGP key that is registered with PyPI.
+ * **Never publish experimental releases to `pypi`; use `pypitest` instead.**
