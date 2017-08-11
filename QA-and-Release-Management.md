@@ -1,4 +1,6 @@
-The following cheat sheet assumes that the TLS Canary repo is cloned locally and the package installed with `pip install -e .[dev]`.
+The following cheat sheet assumes that [TLS Canary's GitHub repo](/mozilla/tls-canary) was cloned locally and the package installed with
+
+ * `pip install -e .[dev]`.
 
 # Running tests
 
@@ -8,38 +10,40 @@ $ nosetests -sv  # more flexible
 $ nosetests -sv -e zz_  # excludes the long-running integration tests
 ```
 
-# Coverage
+## Coverage
 
 ```bash
 $ nosetests --with-coverage --cover-package=tlscanary --cover-branches --cover-erase --cover-html
 $ firefox coverage/index.html
 ```
 
-# Code complexity analysis
+## Code complexity analysis
 
 This requires installing the [Radon](https://pypi.python.org/pypi/radon) package with `pip install radon`.
 
-## Cyclomatic complexity
+### Cyclomatic complexity
 
 ```bash
 $ RADONFILESENCODING=utf-8 radon cc tlscanary -s
 ```
 
-## Maintainability index
+### Maintainability index
 
 ```bash
 $ RADONFILESENCODING=utf-8 radon mi tlscanary -s
 ```
 
-## LOC, LLOC, SLOC, ...
+### LOC, LLOC, SLOC, ...
 
 ```bash
 $ RADONFILESENCODING=utf-8 radon raw tlscanary -s
 ```
 
+***
+
 # Release process
 
-TLS Canary is released to two services: GitHub and the official PyPI package index.
+TLS Canary is released to two services: [GitHub](#github) and the official [PyPI](#pypi) package index.
 
 ## GitHub
 
@@ -66,6 +70,14 @@ $ git fetch origin --tags
 $ git tag --list -n1
 ```
 
+### Listing all local tags and their commits
+
+```bash
+$ git tag -l | while read tag ; do echo $tag $(git rev-list -n 1 $tag) ; done
+```
+
+And yes, it is that complicated.
+
 ### Creating and publishing a signed tag
 
 Check out the commit you want to tag and then:
@@ -88,15 +100,9 @@ $ git push origin <TAG> -m "<TAG_MESSAGE>" [--force]
 |stable|TLS Canary latest stable release: 3.1.2|
 |latest|TLS Canary latest experimental release: 3.2.0a1|
 
-### List all local tags and their commits
+### Declaring releases on GitHub
 
-```bash
-$ git tag -l | while read tag ; do echo $tag $(git rev-list -n 1 $tag) ; done
-```
-
-### Declare releases on GitHub
-
-Releases must be explicitly declared through the [release interface](https://github.com/mozilla/tls-canary/releases).
+Releases must be explicitly declared through [the repo's release interface](https://github.com/mozilla/tls-canary/releases).
 
  1. New tags can be listed by clicking on **Tags** or *Show ... newer tags*.
  1. Click on **Draft a new release**.
