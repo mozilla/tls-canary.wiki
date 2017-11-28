@@ -84,7 +84,7 @@ Check out the commit you want to tag and then:
 
 ```bash
 $ git tag --sign <TAG> -m "<TAG_MESSAGE>" [--force]
-$ git push origin <TAG> -m "<TAG_MESSAGE>" [--force]
+$ git push origin <TAG> [--force]
 ```
 
  * Replacing existing tags requires `--force`.
