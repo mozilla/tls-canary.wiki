@@ -155,8 +155,10 @@ These are accessible via
 
 ```bash
 $ pip search -i https://test.pypi.org/pypi tlscanary
-$ pip install -i https://test.pypi.org/pypi tlscanary 
+$ pip install -i https://test.pypi.org/pypi tlscanary [--pre]
 ```
+
+The ```--pre``` argument to ```pip install``` is required for installing pre-release versions when the repository also holds release-versions. In that case, default install will only consider the latest release version.
 
 ### Publishing official signed releases to PyPI
 
