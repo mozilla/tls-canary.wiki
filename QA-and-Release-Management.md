@@ -158,9 +158,9 @@ $ pip search -i https://test.pypi.org/pypi tlscanary
 $ pip install -i https://test.pypi.org/pypi tlscanary [--pre]
 ```
 
-The `--pre` argument to `pip install` is required for installing pre-release versions when the repository also holds release-versions. In that case, default install will only consider the latest release version.
+The `--pre` argument to `pip install` is required for installing pre-release versions when the repository also holds release versions. In that case, default install will only consider the latest release version.
 
-**Hence you should not publish release version to PyPI Test.**
+**Hence you should not publish release version to PyPI Test** or make sure to remove them after testing.
 
 ### Publishing official signed releases to PyPI
 
