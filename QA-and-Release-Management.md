@@ -154,8 +154,8 @@ python setup.py sdist upload -r pypitest
 These are accessible via
 
 ```bash
-$ pip search -i https://testpypi.python.org/pypi tlscanary
-$ pip install -i https://testpypi.python.org/pypi tlscanary 
+$ pip search -i https://test.pypi.org/pypi tlscanary
+$ pip install -i https://test.pypi.org/pypi tlscanary 
 ```
 
 ### Publishing official signed releases to PyPI
